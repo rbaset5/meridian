@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: #0a0c10;
+    color: #e0d6c4;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a1c28;
+    border-radius: 2px;
+  }
+
+  /* CRT Scanlines overlay */
+  .crt-scanlines::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* CRT Vignette */
+  .crt-vignette::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 60%,
+      rgba(0, 0, 0, 0.4) 100%
+    );
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* Phosphor glow on amber text */
+  .phosphor-glow {
+    text-shadow: 0 0 2px rgba(200, 148, 74, 0.3);
+  }
+
+  /* Block cursor */
+  .block-cursor::after {
+    content: "█";
+    animation: cursor-blink 1s step-end infinite;
+    color: #c8a44a;
+  }
+}
+
+/* Typing dots animation */
+@layer utilities {
+  .typing-dot {
+    animation: typing-dot 1.2s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(0) {
+    animation-delay: 0s;
+  }
+  .typing-dot:nth-child(1) {
+    animation-delay: 0.22s;
+  }
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.44s;
+  }
+}
